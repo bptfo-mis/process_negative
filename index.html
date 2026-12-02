@@ -51,7 +51,12 @@ function formatNumber(input) {
     if (parts.length !== 11) {
         throw new Error('Input format is incorrect. Expected format: XX-XXXXXXXXX');
     }
-    
+
+    // Format: YYYY-XXXXXXX (e.g., 2025-0001369)
+    if (/^\d{4}-\d{7}$/.test(input)) {
+        return input;
+    }
+
     const yearPart = parts.substring(0, 4); 
     const serialNumberPart = parts.substr(4);    
     const formattedNumber = `${yearPart}-${serialNumberPart}`;
