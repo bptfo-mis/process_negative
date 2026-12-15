@@ -47,10 +47,7 @@ var table_one = new Tabulator("#one-table", {
 
 function formatNumber(input) {
     input = input.replace(/^\s+|\s+$/gm,'');
-	console.log(input);
-    var parts = input.replace("-", '');
-	console.log(parts);
-	
+	var parts = input.replace("-", '');
     if (parts.length !== 11) {
         throw new Error('Input format is incorrect. Expected format: XX-XXXXXXXXX');
     }
