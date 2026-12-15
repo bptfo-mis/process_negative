@@ -299,12 +299,17 @@ document.getElementById("file-process-bin").addEventListener("click", function()
         
         value["FINDINGS/\nREASON"] = tmp + "" + value["FINDINGS/\nREASON"];
 
-	if (!!value["HOLD DATE"]) {
+		if (!!value["HOLD DATE"]) {
           	const dateString = value["HOLD DATE"];
-		const holdyear = dateString.split('/')[2];
-            	value["YEAR COVERED"] = (!!value["YEAR COVERED"] && value["YEAR COVERED"] >= holdyear)
-                ? value["YEAR COVERED"]
-                : holdyear;
+			const holdyear = dateString.includes("-")
+			    ? dateString.split("-")[0]
+			    : dateString.split("/")[2];
+			
+			value["YEAR COVERED"] = (
+			    !!value["YEAR COVERED"] && Number(value["YEAR COVERED"]) >= Number(holdyear)
+			)
+			    ? value["YEAR COVERED"]
+			    : holdyear;
         }else{
             value["YEAR COVERED"] = !!tb_1[id]["YEAR COVERED"] ? tb_1[id]["YEAR COVERED"]  : '';
         }
